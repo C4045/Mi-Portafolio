@@ -1,5 +1,23 @@
 # 👋 Hola, soy Celso Romero
 
+## AEGIS — Agent Security & Execution Intelligence
+
+[Source, architecture and setup](proyectos/AEGIS/README.md) ·
+[Real application capture](proyectos/AEGIS/docs/screenshots/aegis-desktop.jpg)
+
+Local agent gateway with REST and MCP, deterministic policies, human approvals,
+recorded execution graphs, replay, policy comparison and HMAC-chained evidence.
+Built with Python, FastAPI, SQLite and JavaScript/SVG. Includes 53 Python tests,
+10 frontend tests and a reproducible official MCP client example.
+
+The portfolio card presents verified features and current limitations. It does not
+claim production readiness or offer a hosted demo. Local access remains authenticated;
+credentials, databases and environment files are excluded from the repository.
+
+The current portfolio also preserves Tamizora, Rastrelia, Terra & Hogar and Eclat.
+This branch does not deploy the application. GitHub Pages tracks `main`; keep this
+change unmerged until website publication is authorized.
+
 Soy desarrollador web Full-Stack enfocado en crear sitios web modernos, aplicaciones web y sistemas administrativos con un enfoque en rendimiento, diseño y experiencia de usuario.
 
 ## 🚀 Tecnologías

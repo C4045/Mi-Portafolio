@@ -1,0 +1,5 @@
+# Versions exercised in the existing local Python environment.
+fastapi==0.167.0
+pydantic==2.14.4
+uvicorn==0.56.0
+mcp==2.3.0
