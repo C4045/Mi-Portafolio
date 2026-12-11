@@ -184,6 +184,14 @@ ni errores de consola observados. Se versionaron CSS y JS para evitar caché ant
 Se revisaron los archivos a entregar contra las credenciales locales reales sin
 imprimirlas; ninguna aparece. Los directorios privados permanecen ignorados.
 
+Entrega subida: commit `4e17ecb`, rama `codex/aegis-portfolio`, PR en borrador
+https://github.com/C4045/Mi-Portafolio/pull/1 . GitHub Actions ejecutó también los
+checks en Ubuntu/Python 3.13 y terminó correctamente (run `48798104764`). Esto
+valida pruebas y lint en Linux, no equivale a validar Docker ni un despliegue.
+`main` no fue modificado, no se fusionó el PR y no se activó una publicación del sitio.
+Para continuar: desarrollar en `aegis/`, sincronizar solo fuente permitida hacia
+`proyectos/AEGIS` en `.delivery-aegis/` y actualizar la rama; preservar `var/` privado.
+
 1. Completar backend: lifecycle de identidades, roles/permisos individuales, límites HTTP, estados y errores tipados, expiración periódica, listado paginado de artefactos y SSE con autenticación. La lectura individual de artefactos y los eventos paginados por ejecución ya funcionan. Pruebas de límites, cancelaciones y reinicios. PostgreSQL con migraciones cuando se requiera concurrencia multiproceso; conservar SQLite para desarrollo si resulta útil.
 2. Backend de replay y comparación completado en esta fase; interfaz conectada en fase 3 y laboratorio defensivo acotado implementado en fase 4. Ampliar cobertura únicamente con pruebas verificables. No afirmar detección semántica universal de prompt injection.
 3. MCP Streamable HTTP integrado y probado en fase 5. Pendientes ampliar interoperabilidad de hosts/transportes cuando se solicite y completar OpenTelemetry; checkpoint firmado y anclaje verificable; SDK mínimo después de estabilizar contratos. No crear conectores de red arbitrarios.
