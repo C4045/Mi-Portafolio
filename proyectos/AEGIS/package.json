@@ -1,0 +1,9 @@
+{
+  "name": "aegis-interface",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check web/app.js && node --check web/graph.js && node --check web/core.js && node --check web/i18n.js && node --check web/lab.js",
+    "test": "node --test tests/frontend.test.mjs"
+  }
+}

@@ -1,0 +1,11 @@
+services:
+  gateway:
+    build: .
+    ports:
+      - "127.0.0.1:4322:4322"
+    volumes:
+      - aegis-data:/app/var
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+volumes:
+  aegis-data:

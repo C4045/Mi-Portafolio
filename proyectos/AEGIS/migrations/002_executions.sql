@@ -1,0 +1,10 @@
+CREATE TABLE executions(id TEXT PRIMARY KEY, workspace TEXT NOT NULL, agent TEXT NOT NULL, label TEXT NOT NULL, created REAL NOT NULL);
+ALTER TABLE calls ADD COLUMN execution_id TEXT;
+ALTER TABLE events ADD COLUMN execution_id TEXT;
+INSERT INTO executions(id,workspace,agent,label,created) SELECT id,workspace,agent,'Legacy single operation',created FROM calls;
+UPDATE calls SET execution_id=id WHERE execution_id IS NULL;
+UPDATE events SET execution_id=(SELECT c.execution_id FROM calls c WHERE c.id=json_extract(events.payload,'$.call_id') AND c.workspace=events.workspace) WHERE json_valid(payload);
+CREATE INDEX execution_calls ON calls(workspace,execution_id,created);
+CREATE INDEX execution_events ON events(workspace,execution_id,seq);
+CREATE INDEX workspace_events ON events(workspace,seq);
+CREATE INDEX workspace_executions ON executions(workspace,created,id);

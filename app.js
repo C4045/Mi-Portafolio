@@ -1,3 +1,8 @@
+// Local application links are useful only on the developer's computer.
+if (['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname)) {
+  document.querySelectorAll('[data-local-project]').forEach(link => { link.hidden = false; });
+}
+
 // ===== Footer year =====
 document.getElementById('anio').textContent = new Date().getFullYear();
 
